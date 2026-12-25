@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#312e81" />
+  <title>Illam Directory — Mobile</title>
+  <link rel="icon" type="image/png" href="./om_favicon.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="mobileApp" class="mobile-shell">
+    <!-- Top App Header -->
+    <header class="m-topbar">
+      <div class="m-brand">
+        <div class="m-emblem">
+          <img id="brandEmblemImg" src="./emblem.jpg" alt="Directory Emblem" />
+        </div>
+        <div class="m-brand-text">
+          <h1>Yogakshema Paravoor Upasabha</h1>
+          <p class="m-subtitle">Illam Directory • Member Edition</p>
+        </div>
+      </div>
+
+      <div class="m-top-actions">
+        <button id="saveAllPdfBtn" class="m-btn m-btn-amber" type="button" title="Save matching records as PDF" disabled>
+          📄 Save PDF
+        </button>
+        <button id="printAllBtn" class="m-btn m-btn-sky" type="button" title="Print matching records" disabled>
+          🖨️ Print
+        </button>
+        <button id="themeToggleBtn" class="m-btn m-btn-icon" type="button" aria-label="Toggle Light/Dark Theme" title="Toggle Theme">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Directory Status Bar -->
+    <div id="dbStatusBar" class="db-status-bar">
+      <span id="dbStatusText">Loading directory...</span>
+      <span id="resultCountPill" class="count-chip hidden">0 Illams</span>
+    </div>
+
+    <!-- Search & Blood Group Filter -->
+    <section id="searchSection" class="m-search-panel">
+      <div class="m-search-box">
+        <span class="m-search-icon">🔍</span>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Search Illam, Head, ID, Member, Phone, Place..."
+          autocomplete="off"
+        />
+        <button id="clearSearchBtn" class="m-clear-btn hidden" type="button" aria-label="Clear search">✕</button>
+      </div>
+
+      <div class="m-blood-row">
+        <span class="m-blood-label">🩸 Blood:</span>
+        <div id="bloodFilterPills" class="m-blood-pills">
+          <button type="button" class="m-blood-pill active" data-blood="">All</button>
+          <button type="button" class="m-blood-pill" data-blood="A+">A+</button>
+          <button type="button" class="m-blood-pill" data-blood="A-">A-</button>
+          <button type="button" class="m-blood-pill" data-blood="B+">B+</button>
+          <button type="button" class="m-blood-pill" data-blood="B-">B-</button>
+          <button type="button" class="m-blood-pill" data-blood="AB+">AB+</button>
+          <button type="button" class="m-blood-pill" data-blood="AB-">AB-</button>
+          <button type="button" class="m-blood-pill" data-blood="O+">O+</button>
+          <button type="button" class="m-blood-pill" data-blood="O-">O-</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Error Card (only shown if bundled DB failed to load) -->
+    <section id="dbErrorCard" class="m-onboarding hidden">
+      <div class="m-onboard-icon">⚠️</div>
+      <h2>Unable to Load Directory</h2>
+      <p id="dbErrorText">Could not load the directory database. Please reopen the app link while online to refresh.</p>
+    </section>
+
+    <!-- Main Read-Only Directory List -->
+    <main id="directoryList" class="m-directory-list hidden"></main>
+
+    <div id="emptyState" class="m-empty hidden">
+      <div class="m-empty-icon">📋</div>
+      <h3>No matching Illam records</h3>
+      <p>Try clearing your search or blood group filter.</p>
+    </div>
+  </div>
+
+  <!-- Member Details Sheet / Modal (Shown on tapping member name) -->
+  <div id="memberModal" class="m-modal-backdrop hidden" aria-hidden="true">
+    <div class="m-modal-sheet" role="dialog" aria-modal="true" aria-labelledby="memberModalTitle">
+      <div class="m-modal-head">
+        <div>
+          <div id="memberModalSub" class="m-modal-eyebrow">Member Details</div>
+          <h2 id="memberModalTitle">Member Name</h2>
+        </div>
+        <button id="closeMemberModalBtn" class="m-icon-close" type="button" aria-label="Close">✕</button>
+      </div>
+      <div id="memberModalBody" class="m-modal-body"></div>
+      <div class="m-modal-foot">
+        <button id="memberViewHouseholdBtn" class="m-btn m-btn-ghost" type="button">🏛️ Household Info</button>
+        <button id="memberPdfBtn" class="m-btn m-btn-amber" type="button">📄 Save PDF</button>
+        <button id="memberPrintBtn" class="m-btn m-btn-sky" type="button">🖨️ Print</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Household Details Sheet / Modal -->
+  <div id="householdModal" class="m-modal-backdrop hidden" aria-hidden="true">
+    <div class="m-modal-sheet" role="dialog" aria-modal="true" aria-labelledby="householdModalTitle">
+      <div class="m-modal-head">
+        <div>
+          <div id="householdModalSub" class="m-modal-eyebrow">Household Details</div>
+          <h2 id="householdModalTitle">Illam Name</h2>
+        </div>
+        <button id="closeHouseholdModalBtn" class="m-icon-close" type="button" aria-label="Close">✕</button>
+      </div>
+      <div id="householdModalBody" class="m-modal-body"></div>
+      <div class="m-modal-foot">
+        <button id="householdPdfBtn" class="m-btn m-btn-amber" type="button">📄 Save PDF</button>
+        <button id="householdPrintBtn" class="m-btn m-btn-sky" type="button">🖨️ Print</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="m-toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Printable A4 Landscape Container (visible only during window.print()) -->
+  <div id="printRoot" class="print-only" aria-hidden="true"></div>
+
+  <script src="./build_info.js"></script>
+  <script src="./vendor/sql-asm.js"></script>
+  <script src="./vendor/jspdf.umd.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
